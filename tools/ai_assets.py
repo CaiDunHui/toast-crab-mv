@@ -16,7 +16,7 @@ ai_assets.py — 用 prompt 生成场景素材（可选功能，需要联网）�
   --provider pollinations  （默认，无需 key，有免费频率限制）
   --provider openai        （需要 OPENAI_API_KEY，调用 gpt-image-1）
 
-本地 ComfyUI 示例（在 G:/ComfyUI 启动 start_comfyui.bat 后）：
+本地 ComfyUI 示例（在你自己的 ComfyUI 目录启动 start_comfyui.bat 后，默认 http://127.0.0.1:8188）：
   python tools/ai_assets.py --provider comfyui \
     --prompt "flat vector paper cutout starry bedroom, no humans, 16:9" \
     --id starry-room --name "星夜房间" --keywords "夜,星" --effects stars
@@ -131,7 +131,8 @@ def comfyui_image(prompt: str, width: int, height: int, args) -> bytes:
         res = json.load(urllib.request.urlopen(req, timeout=60))
     except urllib.error.URLError as e:
         raise SystemExit(
-            f"[X] 连不上 ComfyUI：{server}\n    先在 G:\\ComfyUI 运行 start_comfyui.bat，"
+            f"[X] 连不上 ComfyUI：{server}\n"
+            f"    先在你自己的 ComfyUI 目录运行 start_comfyui.bat，"
             f"或用 --comfy-server 指定地址\n    {e}")
     except urllib.error.HTTPError as e:
         raise SystemExit("[X] ComfyUI 提交失败：" + e.read(2000).decode("utf-8", "replace"))

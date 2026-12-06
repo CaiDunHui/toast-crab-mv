@@ -2,7 +2,7 @@
 """
 ai_character.py — 用本地 ComfyUI 生成角色动作/表情单帧，打包成角色包。
 
-用法（先启动 G:/ComfyUI/start_comfyui.bat）：
+用法（先在你自己的 ComfyUI 目录启动 start_comfyui.bat，默认 http://127.0.0.1:8188）：
   python tools/ai_character.py --id ai-girl --name "AI 女孩" \
     --kind girl --keywords "她,女孩,姑娘" --seed 777
 
