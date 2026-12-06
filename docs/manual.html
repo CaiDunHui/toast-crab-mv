@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToastCrab MV · 使用手册（用户版）</title>
+<style>
+  :root {
+    --bg:#f7f4ee; --paper:#fffdf8; --ink:#2b2118; --muted:#6f6558; --line:#e5ddd0;
+    --accent:#c95f43; --accent2:#e8896f; --soft:#f6e2da; --ok:#3d7a4e; --okbg:#e6f3e8;
+    --warn:#9a6a1f; --warnbg:#fbf0d8; --code:#f1ece3;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:15px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif; }
+  .wrap { max-width:1000px; margin:0 auto; padding:30px 22px 70px; }
+  header {
+    background:linear-gradient(135deg,#2f2433 0%,#5a3634 60%,#8a4a3c 100%);
+    color:#f7efe2; border-radius:18px; padding:36px 38px 30px;
+    box-shadow:0 18px 50px rgba(46,30,22,.22); position:relative; overflow:hidden;
+  }
+  header::after { content:"🎬"; position:absolute; right:34px; top:22px; font-size:72px; opacity:.16; }
+  header .kicker { font-size:12px; letter-spacing:.28em; color:#e7b9a7; }
+  header h1 { margin:8px 0 8px; font-size:30px; }
+  header p { margin:0; color:#d9c9bb; max-width:720px; }
+  .pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .pill { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2);
+          border-radius:99px; padding:4px 12px; font-size:12px; }
+  nav.toc { background:var(--paper); border:1px solid var(--line); border-radius:14px;
+            padding:16px 22px; margin:22px 0; }
+  nav.toc h2 { margin:0 0 6px; font-size:13px; letter-spacing:.16em; color:var(--muted); }
+  nav.toc ol { columns:2; column-gap:32px; margin:0; padding-left:20px; }
+  nav.toc a { color:var(--ink); text-decoration:none; border-bottom:1px dashed transparent; }
+  nav.toc a:hover { color:var(--accent); border-color:var(--accent); }
+  section { background:var(--paper); border:1px solid var(--line); border-radius:14px;
+            padding:24px 28px; margin:18px 0; box-shadow:0 4px 16px rgba(60,45,30,.04); }
+  section h2 { margin:0 0 12px; font-size:21px; padding-bottom:9px; border-bottom:1px solid var(--line); }
+  section h3 { margin:20px 0 8px; font-size:15px; color:#4b3c2e; }
+  p { margin:8px 0; }
+  ul,ol { padding-left:23px; }
+  li { margin:5px 0; }
+  code { background:var(--code); border-radius:4px; padding:1px 5px;
+         font-family:Consolas,"Cascadia Code",monospace; font-size:13px; }
+  pre { background:#241e28; color:#ece3d4; border-radius:9px; padding:14px 16px;
+        overflow:auto; font-family:Consolas,monospace; font-size:13px; line-height:1.6; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:14px; }
+  th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f2ece2; font-size:13px; color:#5a4a39; }
+  tr:last-child td { border-bottom:0; }
+  .ok,.warn,.note { border-left:4px solid; border-radius:9px; padding:11px 15px; margin:12px 0; }
+  .ok { background:var(--okbg); border-color:var(--ok); }
+  .warn { background:var(--warnbg); border-color:#c98b2e; }
+  .note { background:#eef4f8; border-color:#5d86a0; }
+  .steps { counter-reset:step; list-style:none; padding-left:0; }
+  .steps > li { counter-increment:step; position:relative; padding-left:44px; margin:16px 0; }
+  .steps > li::before { content:counter(step); position:absolute; left:0; top:0;
+    width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff;
+    font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .shot { border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin:10px 0; background:#fffefa; }
+  .shot b { color:var(--accent); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  figure { margin:14px 0; }
+  figure img { width:100%; border-radius:10px; border:1px solid var(--line); display:block; }
+  figcaption { color:var(--muted); font-size:12px; margin-top:6px; text-align:center; }
+  footer { text-align:center; color:var(--muted); font-size:12px; margin-top:32px; }
+  @media(max-width:760px) {
+    .wrap { padding:16px 12px 50px; }
+    header { padding:26px 20px; }
+    header h1 { font-size:23px; }
+    section { padding:18px 16px; }
+    nav.toc ol { columns:1; }
+    .grid2 { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">USER GUIDE</div>
+  <h1>ToastCrab MV · 使用手册</h1>
+  <p>你只需要准备一首歌，剩下的交给本地编辑器：自动分析音乐、生成分镜，然后逐句改歌词、场景、角色和动作，最后导出 MP4。全程本地运行，不需要云服务器，也不强制下载任何模型。</p>
+  <div class="pills">
+    <span class="pill">适合第一次使用的人</span>
+    <span class="pill">Windows 优先</span>
+    <span class="pill">本地 · 无云服务</span>
+    <span class="pill">模型可选</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">你会得到什么</a></li>
+    <li><a href="#s2">第一次准备</a></li>
+    <li><a href="#s3">安装</a></li>
+    <li><a href="#s4">打开编辑器</a></li>
+    <li><a href="#s5">做第一支 MV</a></li>
+    <li><a href="#s6">逐句修改</a></li>
+    <li><a href="#s7">导出</a></li>
+    <li><a href="#s8">模型怎么选</a></li>
+    <li><a href="#s9">注意事项</a></li>
+    <li><a href="#s10">常见问题</a></li>
+    <li><a href="#s11">文件与备份</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2>1. 你会得到什么</h2>
+  <p>输入：一首歌（可选再给歌词）。输出：一支 16:9 的 MP4，画面是纸艺拼贴风，角色、场景、字幕、转场都可以改。</p>
+  <div class="grid2">
+    <div class="shot"><b>自动</b><br>自动分析 BPM、节拍、段落、鼓点；自动给每一句歌词配场景、表情和动作。</div>
+    <div class="shot"><b>可改</b><br>右侧每个镜头都能直接改歌词、场景、角色、表情、动作、转场，改完重新导出。</div>
+    <div class="shot"><b>本地</b><br>不上传歌曲，不需要账号，不依赖云服务器；有网没网都能用（素材准备好后）。</div>
+    <div class="shot"><b>轻量</b><br>核心依赖很小；音频分析、歌词识别、AI 素材都是可选，不装也能出片。</div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2>2. 第一次准备</h2>
+  <table>
+    <tr><th style="width:28%">需要</th><th>说明</th></tr>
+    <tr><td>Windows 10/11</td><td>macOS / Linux 也可以，命令换成 <code>python3</code>；双击脚本只适用于 Windows。</td></tr>
+    <tr><td>Python 3.10+</td><td>安装时务必勾选 “Add Python to PATH”。</td></tr>
+    <tr><td>Chrome 或 Edge</td><td>逐帧导出需要；只看预览用任意现代浏览器即可。</td></tr>
+    <tr><td>ffmpeg</td><td>导出 MP4 需要；只预览可以不装。</td></tr>
+  </table>
+  <div class="note"><b>不知道 ffmpeg 是什么？</b>它是一个把图片和音频合成视频的命令行工具。Windows 可以下载 “ffmpeg-release-essentials.zip”，解压后把 <code>bin</code> 目录加入系统环境变量 PATH。</div>
+</section>
+
+<section id="s3">
+  <h2>3. 安装</h2>
+  <h3>方式 A：双击脚本（Windows 推荐）</h3>
+  <p>双击 <code>scripts\setup.bat</code>。它会：</p>
+  <ul>
+    <li>检查 Python / ffmpeg / Chrome；</li>
+    <li>安装核心依赖；</li>
+    <li>询问是否安装「音频分析」（约 100 MB，让镜头跟节拍）；</li>
+    <li>询问是否安装「本地 Whisper」（可选，用于自动识别歌词）。</li>
+  </ul>
+  <div class="ok"><b>建议</b>第一次先选「音频分析 = 是」，「本地 Whisper = 否」。先不下载模型，最快看到效果。</div>
+
+  <h3>方式 B：命令行</h3>
+  <pre><code>pip install -r requirements.txt        # 核心，轻量
+pip install -r requirements-audio.txt  # 可选：音频分析
+pip install -r requirements-whisper.txt # 可选：本地歌词识别</code></pre>
+</section>
+
+<section id="s4">
+  <h2>4. 打开编辑器</h2>
+  <pre><code>python tools/server.py
+# 或双击 scripts\start_editor.bat</code></pre>
+  <p>浏览器会自动打开：</p>
+  <pre><code>http://127.0.0.1:8787</code></pre>
+  <figure>
+    <img src="images/editor.png" alt="编辑器界面">
+    <figcaption>编辑器：左边上传和设置，中间预览，右边逐句分镜。</figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2>5. 做第一支 MV</h2>
+  <ol class="steps">
+    <li><strong>上传音频</strong>：左侧「新建工程」，选择你的歌。歌词可以不传。</li>
+    <li><strong>选模型</strong>：想要歌词识别就勾选「本地 Whisper 识别」；不想下载模型就留空，直接按音乐段落出片。</li>
+    <li><strong>点「创建并自动分镜」</strong>：等待 10–30 秒（有歌词）；没有歌词、没有模型时会很快生成。</li>
+    <li><strong>看中间预览</strong>：拖动时间轴或点播放，先看整体节奏和画面。</li>
+    <li><strong>逐句修改</strong>：在右侧镜头卡片里改歌词、场景、角色、表情、动作。</li>
+    <li><strong>保存并预览</strong>：点右上角「保存并预览」，确认效果。</li>
+    <li><strong>导出</strong>：左侧选分辨率和帧率，点「导出 MP4」。</li>
+  </ol>
+  <figure>
+    <img src="images/demo-seaside.jpg" alt="示例画面">
+    <figcaption>示例画面：海边立体书场景 + 双人同框 + 顶部歌词。</figcaption>
+  </figure>
+</section>
+
+<section id="s6">
+  <h2>6. 逐句修改</h2>
+  <p>每个镜头卡片包含：</p>
+  <table>
+    <tr><th style="width:18%">字段</th><th>说明</th></tr>
+    <tr><td>歌词 / 字幕</td><td>可直接编辑文本；保存后字幕同步更新。空镜可以写标题或备注。</td></tr>
+    <tr><td>场景</td><td>房间、海边、星夜、摩天轮、爱心房间、公园、城市等；自定义场景包会出现在下拉里。</td></tr>
+    <tr><td>角色</td><td>默认角色或逐镜头换人；工程里有多个角色包时才会显示。</td></tr>
+    <tr><td>表情</td><td>平静 / 开心 / 害羞 / 难过 / 惊讶，具体名字由角色包决定。</td></tr>
+    <tr><td>动作</td><td>待机 / 走 / 跳 / 抱 / 手持 / 坐 / 挥手，具体名字由角色包决定。</td></tr>
+    <tr><td>转场</td><td>自动轮换、纸片擦除、遮挡、翻页、爆纸、甩镜。</td></tr>
+  </table>
+  <div class="note"><b>「匹配：」是什么？</b>镜头卡片顶部会显示自动分镜为什么这样选，例如「匹配：海 · 开心 · 挥手」。不满意就直接改下面的下拉框。</div>
+</section>
+
+<section id="s7">
+  <h2>7. 导出</h2>
+  <p>左侧选择导出分辨率和帧率，点「导出 MP4」。进度条会显示抓帧 / 编码状态。</p>
+  <table>
+    <tr><th>配置</th><th>4 分半歌曲参考耗时</th></tr>
+    <tr><td>960×540 / 15fps</td><td>约 3–5 分钟</td></tr>
+    <tr><td>1280×720 / 30fps</td><td>约 8–12 分钟</td></tr>
+    <tr><td>1920×1080 / 30fps</td><td>约 15 分钟；低配笔记本 25–45 分钟</td></tr>
+  </table>
+  <div class="ok"><b>建议</b>先用 540p / 15fps 调效果，满意后再用 1080p 重导。导出时不要关闭 Chrome。</div>
+</section>
+
+<section id="s8">
+  <h2>8. 模型怎么选</h2>
+  <p>所有模型都是可选的，<strong>不装也能出片</strong>。</p>
+  <table>
+    <tr><th>用途</th><th>模型</th><th>体积</th><th>建议</th></tr>
+    <tr><td>音频分析</td><td>librosa</td><td>约 100 MB</td><td>推荐装，镜头才会跟节拍 / 段落</td></tr>
+    <tr><td>快速试歌词</td><td>Whisper tiny</td><td>约 75 MB</td><td>快，但识别粗，适合测流程</td></tr>
+    <tr><td>平衡歌词</td><td>Whisper base</td><td>约 145 MB</td><td>比 tiny 好一点，仍需改词</td></tr>
+    <tr><td>较好歌词</td><td>Whisper small</td><td>约 500 MB</td><td>想要自动歌词时推荐；唱歌识别仍不完美</td></tr>
+    <tr><td>更高精度</td><td>Whisper medium</td><td>约 1.5 GB</td><td>普通笔记本不建议默认装</td></tr>
+    <tr><td>AI 素材</td><td>ComfyUI + Anima Turbo</td><td>约 5–6 GB</td><td>想做自定义角色 / 场景再装；4 GB 显存用 <code>--lowvram</code></td></tr>
+  </table>
+  <div class="warn"><b>歌词识别不是万能的</b>Whisper 对「唱歌」的识别明显弱于说话，混音版更明显。自动识别后建议在右侧逐句改；有时间轴的 SRT / LRC 永远更准。</div>
+</section>
+
+<section id="s9">
+  <h2>9. 注意事项</h2>
+  <h3>版权</h3>
+  <ul>
+    <li>只使用你拥有版权、已获授权或可商用的音乐；</li>
+    <li>项目仓库不附带歌曲、成片或真实歌词；</li>
+    <li>不要把自己的音频 / 歌词 / 成片提交到公开仓库。</li>
+  </ul>
+  <h3>隐私</h3>
+  <ul>
+    <li>编辑器和渲染全部在本机完成；</li>
+    <li>服务只监听 <code>127.0.0.1</code>，不要改成公网监听；</li>
+    <li>不需要注册账号，也不需要 API Key。</li>
+  </ul>
+  <h3>性能与模型</h3>
+  <ul>
+    <li>导出时间主要花在逐帧抓取；先用低分辨率调试；</li>
+    <li>模型按需下载，不要把模型、工程、成片放进 Git；</li>
+    <li>ComfyUI 不用时关闭，释放显存；</li>
+    <li>ffmpeg 不在 PATH 时只能预览，不能导出。</li>
+  </ul>
+  <h3>路径与编码</h3>
+  <ul>
+    <li>路径尽量用英文、避免空格；</li>
+    <li>终端中文乱码时执行 <code>chcp 65001</code>；</li>
+    <li>歌词文件建议 UTF-8 编码。</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2>10. 常见问题</h2>
+  <h3>Q1：浏览器打不开 127.0.0.1:8787</h3>
+  <p>先确认命令行里服务已经启动；端口被占用时用 <code>python tools/server.py --port 9000</code>。</p>
+
+  <h3>Q2：导出失败，提示找不到 ffmpeg</h3>
+  <p>安装 ffmpeg 并把 <code>bin</code> 目录加入 PATH，重新打开命令行。</p>
+
+  <h3>Q3：没有歌词怎么办？</h3>
+  <p>不上传歌词即可，默认直接生成无歌词画面。想要歌词时勾选「本地 Whisper 识别」，或打开工程后点「识别歌词」。</p>
+
+  <h3>Q4：自动识别歌词不准？</h3>
+  <p>在右侧镜头卡片里直接改文本，点「保存并预览」。也可以换 small 模型，或上传 SRT / LRC。</p>
+
+  <h3>Q5：导出很慢？</h3>
+  <p>先用 960×540 / 15fps 或更短时长调试；最终成片再 1080p。</p>
+
+  <h3>Q6：成片没有声音？</h3>
+  <p>检查音频格式是否被 ffmpeg 支持（mp3 / wav / flac / m4a / aac / ogg）。</p>
+
+  <h3>Q7：模型下载很慢？</h3>
+  <p>本地 Whisper 首次识别会下载模型；脚本默认走 <code>hf-mirror.com</code> 镜像。不装模型也能用。</p>
+</section>
+
+<section id="s11">
+  <h2>11. 文件与备份</h2>
+  <p>每个工程保存在：</p>
+  <pre><code>projects\&lt;工程名&gt;\
+├── audio.mp3 / audio.wav
+├── lyrics.srt / auto_lyrics.srt
+├── config.json
+├── storyboard.json
+└── out\final.mp4</code></pre>
+  <ul>
+    <li><code>projects\</code> 不会进 Git，换电脑前先备份整个目录；</li>
+    <li>想重新出片，保留 <code>config.json</code> 和 <code>storyboard.json</code> 即可；</li>
+    <li>素材和模型可以删掉重新下载，工程配置不要删。</li>
+  </ul>
+  <div class="ok"><b>一句话流程</b>装好 → 双击 start_editor.bat → 上传歌 → 自动分镜 → 逐句改 → 导出。</div>
+</section>
+
+<footer>
+  ToastCrab MV · 用户使用手册 · 2026-12-06<br>
+  项目目录：D:\桌面\toast-crab-mv
+</footer>
+</div>
+</body>
+</html>
