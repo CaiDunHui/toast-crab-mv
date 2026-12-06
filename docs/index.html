@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToastCrab MV · 纸片 MV 工坊</title>
+<meta name="description" content="一首歌 + 一份歌词，在本地生成可调参数的 2D 纸艺 MV。纯代码绘制，不需要显卡。">
+<style>
+  :root{
+    --bg:#f7f4ee; --paper:#fffdf8; --ink:#2b2118; --muted:#6f6558; --line:#e5ddd0;
+    --accent:#c95f43; --accent2:#e8896f; --soft:#f6e2da; --code:#f1ece3;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:15px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
+  .wrap{max-width:960px;margin:0 auto;padding:34px 22px 70px;}
+  header{
+    background:linear-gradient(135deg,#2f2433 0%,#5a3634 60%,#8a4a3c 100%);
+    color:#f7efe2;border-radius:18px;padding:40px 40px 34px;
+    box-shadow:0 18px 50px rgba(46,30,22,.22);position:relative;overflow:hidden;
+  }
+  header::after{content:"🎬";position:absolute;right:34px;top:20px;font-size:80px;opacity:.15;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:#e7b9a7;}
+  header h1{margin:10px 0 10px;font-size:32px;line-height:1.3;}
+  header p{margin:0;color:#ddccbe;max-width:640px;}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+  .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+        border-radius:99px;padding:4px 12px;font-size:12px;}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
+  .btn{display:inline-block;text-decoration:none;border-radius:10px;padding:11px 20px;
+       font-weight:600;font-size:14px;transition:.18s;}
+  .btn-main{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(201,95,67,.32);}
+  .btn-main:hover{background:#b85138;transform:translateY(-1px);}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#f2e6da;border:1px solid rgba(255,255,255,.25);}
+  .btn-ghost:hover{background:rgba(255,255,255,.18);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+        padding:20px 22px;box-shadow:0 4px 16px rgba(60,45,30,.05);}
+  .card h3{margin:0 0 8px;font-size:16px;}
+  .card p{margin:0;color:var(--muted);font-size:14px;}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+          padding:24px 28px;margin:18px 0;box-shadow:0 4px 16px rgba(60,45,30,.04);}
+  section h2{margin:0 0 12px;font-size:20px;padding-bottom:9px;border-bottom:1px solid var(--line);}
+  code{background:var(--code);border-radius:4px;padding:1px 6px;
+       font-family:Consolas,"Cascadia Code",monospace;font-size:13px;}
+  pre{background:#241e28;color:#ece3d4;border-radius:10px;padding:16px 18px;overflow:auto;
+      font-family:Consolas,"Cascadia Code",monospace;font-size:13px;line-height:1.7;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin:6px 0;}
+  a{color:var(--accent);}
+  .doclist{columns:2;column-gap:32px;list-style:none;padding:0;margin:6px 0;}
+  .doclist li{margin:7px 0;}
+  .doclist a{text-decoration:none;border-bottom:1px dashed transparent;}
+  .doclist a:hover{border-color:var(--accent);}
+  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px;}
+  @media(max-width:640px){.doclist{columns:1;} header{padding:28px 22px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">TOASTCRAB MV</div>
+    <h1>纸片 MV 工坊</h1>
+    <p>一首歌 + 一份歌词，在本地生成一支可以调参数的 2D 纸艺 MV。不需要显卡，不需要剪辑软件，浏览器里就能预览，双击脚本就能出片。</p>
+    <div class="pills">
+      <span class="pill">纯代码绘制</span>
+      <span class="pill">无需显卡</span>
+      <span class="pill">同参数同结果</span>
+      <span class="pill">纯本地运行</span>
+      <span class="pill">MIT</span>
+    </div>
+    <div class="actions">
+      <a class="btn btn-main" href="manual.html">打开使用手册 →</a>
+      <a class="btn btn-ghost" href="https://github.com/CaiDunHui/toast-crab-mv">GitHub 仓库</a>
+      <a class="btn btn-ghost" href="https://github.com/CaiDunHui/toast-crab-mv/releases">下载 v0.5.0</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🎵 听懂歌</h3>
+      <p>自动分析 BPM、节拍、段落与能量，长间奏按 8 拍自动切空镜。</p>
+    </div>
+    <div class="card">
+      <h3>🎬 排分镜</h3>
+      <p>逐句选场景、表情、动作、道具，处理否定与短词误伤；段落和鼓点决定转场。</p>
+    </div>
+    <div class="card">
+      <h3>🖼️ 渲成片</h3>
+      <p>Canvas 统一绘制，逐帧抓取，ffmpeg 编码，自动做响度对齐。</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>快速开始</h2>
+    <pre>pip install -r requirements.txt       # 核心，轻量
+python tools/server.py                # 打开 http://127.0.0.1:8787</pre>
+    <p>在编辑器里上传音频，逐句改分镜，实时预览，点导出即可。只有音频也能出片。</p>
+  </section>
+
+  <section>
+    <h2>能调什么</h2>
+    <ul>
+      <li><b>输出</b>：分辨率、帧率、码率、响度对齐</li>
+      <li><b>风格</b>：纸艺 / 像素 / 蜡笔，配色、纸纹、暗角；参考图一键提取画风</li>
+      <li><b>角色</b>：多角色包、逐镜头角色、关键词映射、任意动作表情名</li>
+      <li><b>分镜</b>：场景包、默认场景、关键词映射、逐句覆盖</li>
+      <li><b>运镜与转场</b>：推拉幅度、视差、翻页 / 遮挡 / 擦除 / 爆纸</li>
+      <li><b>字幕</b>：顶部 / 底部、纸片底、字体字号颜色、淡入淡出</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>文档</h2>
+    <ul class="doclist">
+      <li><a href="manual.html">使用手册（推荐从这里开始）</a></li>
+      <li><a href="00-项目规划.md">00 项目规划</a></li>
+      <li><a href="01-快速开始.md">01 快速开始</a></li>
+      <li><a href="02-参数说明.md">02 参数说明</a></li>
+      <li><a href="03-常见问题.md">03 常见问题</a></li>
+      <li><a href="04-引擎改造清单.md">04 引擎改造清单</a></li>
+      <li><a href="05-可视化编辑器方案.md">05 可视化编辑器方案</a></li>
+      <li><a href="06-GitHub-发布与协议.md">06 发布与协议</a></li>
+      <li><a href="07-角色包.md">07 角色包</a></li>
+      <li><a href="08-场景包.md">08 场景包</a></li>
+      <li><a href="09-画风包.md">09 画风包</a></li>
+      <li><a href="10-思路与扩展.md">10 思路与扩展</a></li>
+      <li><a href="11-歌词语义.md">11 歌词语义</a></li>
+      <li><a href="12-使用说明与建议.md">12 使用说明与建议</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    ToastCrab MV · MIT © 2026 蔡盾辉<br>
+    本仓库不含任何歌曲、歌词或成片，请使用你拥有版权或已获授权的音乐。
+  </footer>
+
+</div>
+</body>
+</html>
