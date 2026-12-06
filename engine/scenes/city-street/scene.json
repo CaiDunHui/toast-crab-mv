@@ -1,0 +1,26 @@
+{
+  "id": "city-street",
+  "name": "城市街道",
+  "type": "image",
+  "keywords": [
+    "城市",
+    "街",
+    "楼",
+    "霓虹",
+    "下班",
+    "车"
+  ],
+  "prompt": "flat vector illustration, city street at dusk, tall buildings, crosswalk, warm streetlights, no humans, no text, 16:9",
+  "image": "background.png",
+  "crab": {
+    "x": 0.5,
+    "y": 0.8,
+    "s": 0.3,
+    "facing": "front"
+  },
+  "effects": {
+    "type": "sparkles",
+    "density": 18,
+    "speed": 0.8
+  }
+}

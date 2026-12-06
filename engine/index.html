@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToastCrab MV · 预览</title>
+<style>
+  :root { --bg:#141018; --panel:#2b2433; --line:#4a4255; --text:#e9dfcc; --muted:#9a8f7c; --accent:#e07a5f; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--text);
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; }
+  #wrap { display:flex; flex-direction:column; align-items:center; padding:16px; min-height:100vh; }
+  h1 { font-size:16px; font-weight:600; letter-spacing:.08em; color:var(--muted);
+    margin:0 0 12px; text-transform:uppercase; }
+  #stage { width:min(96vw,1280px); aspect-ratio:16/9; background:#000;
+    border-radius:10px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,.55); }
+  canvas { width:100%; height:100%; display:block; }
+  #ui { display:flex; gap:12px; align-items:center; width:min(96vw,1280px); margin-top:14px; }
+  input[type=range] { flex:1; accent-color:var(--accent); }
+  button { background:var(--panel); color:var(--text); border:1px solid var(--line);
+    border-radius:6px; padding:7px 14px; cursor:pointer; font-size:13px; }
+  button:hover { background:#3a3145; border-color:var(--accent); }
+  #tv { font-variant-numeric:tabular-nums; font-size:13px; color:var(--muted); min-width:58px; text-align:right; }
+  #meta { width:min(96vw,1280px); margin-top:10px; font-size:13px; color:var(--muted); min-height:20px; }
+  #hint { width:min(96vw,1280px); margin-top:6px; font-size:12px; color:#6f6659; }
+  code { color:#c9b99a; }
+  /* 抓帧模式：只留画布，去掉所有预览 UI */
+  body.mv-capture #wrap { display:block; padding:0; min-height:0; }
+  body.mv-capture h1, body.mv-capture #ui, body.mv-capture #meta,
+  body.mv-capture #hint, body.mv-capture #toast { display:none !important; }
+  body.mv-capture #stage { width:100vw; height:100vh; aspect-ratio:auto;
+    border-radius:0; box-shadow:none; background:#000; }
+  body.mv-capture canvas { width:100vw; height:100vh; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>ToastCrab MV · 纸片 MV 工坊 · 预览</h1>
+  <div id="stage"><canvas id="c" width="1920" height="1080"></canvas></div>
+
+  <div id="ui">
+    <button id="prev" title="上一镜">上一镜</button>
+    <input id="t" type="range" min="0" max="10" step="0.01" value="0">
+    <button id="next" title="下一镜">下一镜</button>
+    <span id="tv">0.00s</span>
+  </div>
+  <div id="meta"></div>
+  <div id="hint">提示：默认加载 <code>engine/data/demo.js</code>（原创示例，不含版权素材）。运行 <code>build.py</code> 后会生成 <code>engine/data/mvdata.js</code> 并自动覆盖。</div>
+
+  <audio id="a" preload="none"></audio>
+</div>
+
+<script>
+  window.MV_MODE = true; window.MV_FAST = false;
+  if (new URLSearchParams(location.search).has('capture')) {
+    document.body.classList.add('mv-capture');
+  }
+</script>
+<script src="character.js"></script>
+<script src="data/demo.js"></script>
+<!-- build.py / storyboard.py 生成的工程数据；不存在时继续用 demo.js -->
+<script src="data/mvdata.js" onerror="window.__NO_MVDATA__ = true"></script>
+<script src="scene-packs.js"></script>
+<script src="scenes.js"></script>
+<script src="character-packs.js"></script>
+<script src="effects.js"></script>
+<script src="render.js"></script>
+<script>
+(function () {
+  // 抓帧模式由 capture.py 直接调 renderAt，不要再被滑杆初始化覆盖到 0
+  if (document.body.classList.contains('mv-capture')) return;
+
+  const range = document.getElementById('t');
+  const tv = document.getElementById('tv');
+  const meta = document.getElementById('meta');
+  const max = FRAMES[FRAMES.length - 1].end;
+  range.max = max;
+
+  const shotAt = t => FRAMES.find(f => t >= f.start && t < f.end) || FRAMES[FRAMES.length - 1];
+
+  function update() {
+    const t = parseFloat(range.value);
+    renderAt(t);
+    tv.textContent = t.toFixed(2) + 's';
+    const s = shotAt(t);
+    meta.textContent = `镜头 ${s.n}/${FRAMES.length} · ${s.title} · 场景 ${s.set} · ${s.lyric}`;
+  }
+
+  range.addEventListener('input', update);
+
+  document.getElementById('prev').onclick = () => {
+    const t = parseFloat(range.value);
+    const i = FRAMES.findIndex(f => t >= f.start && t < f.end);
+    const j = Math.max(0, (i < 0 ? FRAMES.length - 1 : i) - 1);
+    range.value = FRAMES[j].start; update();
+  };
+  document.getElementById('next').onclick = () => {
+    const t = parseFloat(range.value);
+    const i = FRAMES.findIndex(f => t >= f.start && t < f.end);
+    const j = Math.min(FRAMES.length - 1, (i < 0 ? 0 : i) + 1);
+    range.value = FRAMES[j].start; update();
+  };
+
+  update();
+})();
+</script>
+</body>
+</html>

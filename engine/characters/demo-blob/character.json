@@ -1,0 +1,29 @@
+{
+  "type": "sprite",
+  "name": "纸片小团子",
+  "version": 2,
+  "keywords": ["她", "女孩", "姑娘", "你", "小团子"],
+  "prompt": "paper collage little round character, cream paper body, orange scarf, dot eyes, blush, flat cutout style, transparent background, expression sheet and action sheet",
+  "sheet": "sheet.png",
+  "frame": { "w": 160, "h": 160 },
+  "columns": 5,
+  "rows": 3,
+  "designHeight": 280,
+  "anchor": { "x": 0.5, "y": 0.94 },
+  "mirrorForSide": true,
+  "default": "待机",
+  "clips": {
+    "待机": { "label": "待机", "category": "action", "role": "idle", "row": 0, "frames": [0, 1], "fps": 2 },
+    "走路": { "label": "走路", "category": "action", "role": "walk", "row": 0, "frames": [2, 3], "fps": 8 },
+    "蹦跳": { "label": "蹦跳", "category": "action", "role": "jump", "row": 0, "frames": [4], "fps": 1 },
+    "挥手": { "label": "挥手", "category": "action", "role": "wave", "row": 1, "frames": [0, 1], "fps": 4 },
+    "拿照片": { "label": "拿照片", "category": "action", "role": "hold", "row": 1, "frames": [2], "fps": 1 },
+    "抱抱": { "label": "抱抱", "category": "action", "role": "hug", "row": 1, "frames": [3], "fps": 1 },
+    "坐下": { "label": "坐下", "category": "action", "role": "sit", "row": 1, "frames": [4], "fps": 1 },
+    "开心": { "label": "开心", "category": "expression", "role": "happy", "row": 2, "frames": [0], "fps": 1 },
+    "难过": { "label": "难过", "category": "expression", "role": "sad", "row": 2, "frames": [1], "fps": 1 },
+    "害羞": { "label": "害羞", "category": "expression", "role": "shy", "row": 2, "frames": [2], "fps": 1 },
+    "惊讶": { "label": "惊讶", "category": "expression", "role": "surprised", "row": 2, "frames": [3], "fps": 1 },
+    "平静": { "label": "平静", "category": "expression", "role": "neutral", "row": 2, "frames": [4], "fps": 1 }
+  }
+}

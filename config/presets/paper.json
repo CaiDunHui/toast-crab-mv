@@ -1,0 +1,14 @@
+{
+  "name": "paper",
+  "label": "纸艺拼贴绘本",
+  "description": "旧报纸/牛皮纸底色，剪纸白边与撕纸毛边，纸纹颗粒，适合温暖、叙事型歌曲。",
+  "style": {
+    "palette": {
+      "paper": "#fbf3df",
+      "ink": "#2b1c14",
+      "accent": "#e07a5f"
+    },
+    "grain": 0.35,
+    "vignette": 0.30
+  }
+}

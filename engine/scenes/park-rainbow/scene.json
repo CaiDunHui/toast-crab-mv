@@ -1,0 +1,26 @@
+{
+  "id": "park-rainbow",
+  "name": "公园彩虹",
+  "type": "image",
+  "keywords": [
+    "彩虹",
+    "公园",
+    "花",
+    "春天",
+    "晴天",
+    "草地"
+  ],
+  "prompt": "flat vector illustration, paper cutout park with rainbow, flowers, small houses, green grass, no humans, no text",
+  "image": "background.png",
+  "crab": {
+    "x": 0.5,
+    "y": 0.8,
+    "s": 0.3,
+    "facing": "front"
+  },
+  "effects": {
+    "type": "petals",
+    "density": 18,
+    "speed": 0.8
+  }
+}

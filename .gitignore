@@ -1,0 +1,50 @@
+# ===== 音频 / 视频（版权 + 体积，绝对不要提交）=====
+assets/audio/*
+!assets/audio/.gitkeep
+assets/video/*
+!assets/video/.gitkeep
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.aac
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# ===== 渲染产物 =====
+frames/
+out/
+lyric_check/
+*.log
+
+# ===== 编辑器工程（含用户音频/歌词/成片，绝对不要提交）=====
+projects/
+
+# 用户上传的角色包 / 场景包（内置示例保留）
+engine/characters/upload_*/
+engine/scenes/upload_*/
+
+# ===== 模型与缓存 =====
+models/
+.cache/
+__pycache__/
+*.py[cod]
+cdp_profile*/
+cdp_*/
+
+# ===== 环境 =====
+.venv/
+venv/
+env/
+node_modules/
+
+# ===== 本地配置 / 生成的数据 =====
+config/config.json
+engine/data/mvdata.js
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini

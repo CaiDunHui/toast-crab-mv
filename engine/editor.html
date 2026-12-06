@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToastCrab MV · 编辑器</title>
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="logo">🍞</span>
+    <span>ToastCrab MV</span>
+    <em>编辑器</em>
+  </div>
+  <div class="top-center">
+    <label for="projectSelect">工程</label>
+    <select id="projectSelect"></select>
+    <button id="newBtn" class="ghost" type="button">新建</button>
+  </div>
+  <div class="top-actions">
+    <button id="generateBtn" type="button" disabled>重新自动分镜</button>
+    <button id="saveBtn" type="button" class="primary" disabled>保存并预览</button>
+  </div>
+</header>
+
+<main id="layout">
+  <aside id="left">
+    <section class="panel" id="uploadCard">
+      <h2>新建工程</h2>
+      <p class="muted">上传音频 + 歌词，自动生成第一版分镜。</p>
+      <form id="uploadForm">
+        <label class="field">片名
+          <input id="titleInput" name="title" placeholder="例如：我的第一支 MV" maxlength="60">
+        </label>
+        <label class="field">署名（可选）
+          <input id="artistInput" name="artist" placeholder="歌手 / 制作人" maxlength="60">
+        </label>
+        <label class="file-field">
+          <span>音频文件</span>
+          <input id="audioFile" name="audio" type="file" accept=".mp3,.wav,.flac,.m4a,.aac,.ogg,audio/*" required>
+        </label>
+        <label class="file-field">
+          <span>歌词文件（SRT / LRC，可选）</span>
+          <input id="lyricsFile" name="lyrics" type="file" accept=".srt,.lrc">
+        </label>
+        <label class="field">自动识别模型（没有歌词时）
+          <select id="modelSelect" name="transcribeModel">
+            <option value="small" selected>small（推荐）</option>
+            <option value="base">base（更快）</option>
+            <option value="medium">medium（更准更慢）</option>
+          </select>
+        </label>
+        <label class="check-field">
+          <input id="autoAsr" name="autoAsr" type="checkbox" value="1">
+          <span>没有歌词时用本地 Whisper 识别（需安装可选依赖，首次下载模型）</span>
+        </label>
+        <div class="two-col">
+          <label class="field">分辨率
+            <select id="resSelect" name="res">
+              <option value="1920x1080">1920 × 1080</option>
+              <option value="1280x720" selected>1280 × 720</option>
+              <option value="960x540">960 × 540</option>
+            </select>
+          </label>
+          <label class="field">帧率
+            <select id="fpsSelect" name="fps">
+              <option value="30" selected>30 fps</option>
+              <option value="24">24 fps</option>
+              <option value="15">15 fps</option>
+            </select>
+          </label>
+        </div>
+        <button id="createBtn" class="primary wide" type="submit">创建并自动分镜</button>
+        <p class="hint">只上传音频也可以：不勾选 Whisper 时直接按音乐段落生成无歌词画面；勾选后会在本地识别歌词（需要 <code>requirements-whisper.txt</code>，首次下载模型）。</p>
+      </form>
+    </section>
+
+    <section class="panel" id="projectCard" hidden>
+      <h2 id="projectTitle">—</h2>
+      <div id="projectMeta" class="meta-list"></div>
+      <button id="asrBtn" class="wide" type="button">识别歌词（本地 Whisper）</button>
+      <hr>
+      <h3>角色</h3>
+      <label class="field">当前角色
+        <select id="charSelect"></select>
+      </label>
+      <label class="file-field">导入角色包（.zip）
+        <input id="charZip" type="file" accept=".zip,application/zip">
+      </label>
+      <button id="charZipBtn" class="wide" type="button">导入 ZIP 角色包</button>
+      <details class="advanced">
+        <summary>或：character.json + 单张精灵图</summary>
+        <div class="two-col">
+          <label class="file-field">character.json
+            <input id="charJson" type="file" accept=".json,application/json">
+          </label>
+          <label class="file-field">sheet.png
+            <input id="charSheet" type="file" accept="image/png,image/jpeg">
+          </label>
+        </div>
+        <button id="charUploadBtn" class="wide" type="button">导入精灵图角色</button>
+      </details>
+      <p class="hint">ZIP 里放 character.json + 图片，或 actions/动作名/帧.png、expressions/表情名/帧.png。格式见 docs/07-角色包.md。</p>
+      <hr>
+      <h3>场景</h3>
+      <label class="file-field">导入场景包（.zip）
+        <input id="sceneZip" type="file" accept=".zip,application/zip">
+      </label>
+      <button id="sceneZipBtn" class="wide" type="button">导入场景包</button>
+      <p class="hint">ZIP 里放 scene.json + 背景图；keywords 会自动匹配歌词，prompt 可复制给 AI 生图工具。</p>
+      <details class="advanced" id="mappingPanel">
+        <summary>自动映射（歌词关键词 → 场景 / 角色）</summary>
+        <label class="field">角色映射（每行：关键词=角色包名）
+          <textarea id="charMap" placeholder="她=characters/girl&#10;我=characters/toast-crab"></textarea>
+        </label>
+        <label class="field">场景映射（每行：关键词=场景 id）
+          <textarea id="sceneMap" placeholder="海边=seaside-sunset&#10;晚霞=seaside-sunset"></textarea>
+        </label>
+        <button id="mappingSaveBtn" class="wide" type="button">保存映射</button>
+        <p class="hint">角色包/场景包自己的 keywords 也会自动生效；这里写的是显式覆盖。</p>
+      </details>
+      <details class="advanced" id="promptPanel">
+        <summary>素材提示词</summary>
+        <label class="field">选择角色 / 场景
+          <select id="promptPick"></select>
+        </label>
+        <pre id="promptText" class="prompt-box"></pre>
+        <button id="promptCopy" class="wide" type="button">复制提示词</button>
+        <p class="hint">提示词用于把角色/场景交给 AI 生图工具，或在后续版本里接 AI 生成。</p>
+      </details>
+      <hr>
+      <h3>画风</h3>
+      <label class="file-field">参考图（JPG / PNG）
+        <input id="styleImage" type="file" accept="image/*">
+      </label>
+      <button id="styleBtn" class="wide" type="button">从参考图提取画风</button>
+      <div id="styleSwatches" class="swatches"></div>
+      <p class="hint">离线提取主色、明暗、纹理和暗角，应用到当前工程；图片不上传到任何服务器。</p>
+      <hr>
+      <h3>导出</h3>
+      <div class="two-col">
+        <label class="field">分辨率
+          <select id="expRes">
+            <option value="1920x1080">1920 × 1080</option>
+            <option value="1280x720">1280 × 720</option>
+            <option value="960x540">960 × 540</option>
+          </select>
+        </label>
+        <label class="field">帧率
+          <select id="expFps">
+            <option value="30">30 fps</option>
+            <option value="24">24 fps</option>
+            <option value="15">15 fps</option>
+          </select>
+        </label>
+      </div>
+      <button id="exportBtn" class="wide" type="button">导出 MP4</button>
+      <div id="jobBox" hidden>
+        <div class="progress"><i id="jobBar"></i></div>
+        <div id="jobStage" class="muted"></div>
+        <pre id="jobLog"></pre>
+        <a id="downloadLink" class="download" hidden>下载成片</a>
+      </div>
+    </section>
+
+    <section class="panel tips">
+      <h3>怎么用</h3>
+      <ol>
+        <li>上传音频和歌词，自动生成分镜。</li>
+        <li>右侧逐句改场景 / 表情 / 动作 / 转场。</li>
+        <li>点「保存并预览」看效果。</li>
+        <li>满意后导出 MP4。</li>
+      </ol>
+    </section>
+  </aside>
+
+  <section id="center">
+    <div id="stage">
+      <iframe id="previewFrame" title="MV 预览"></iframe>
+      <div id="emptyStage">
+        <div class="empty-title">还没有打开的工程</div>
+        <div class="muted">在左侧上传一首歌和歌词，或从顶部选择已有工程。</div>
+      </div>
+    </div>
+    <div id="transport">
+      <button id="playBtn" type="button" title="播放 / 暂停">▶</button>
+      <span id="curTime" class="time">0:00.0</span>
+      <input id="timeline" type="range" min="0" max="1" step="0.01" value="0">
+      <span id="totalTime" class="time">0:00.0</span>
+    </div>
+    <div id="statusLine" class="status-line">就绪</div>
+  </section>
+
+  <aside id="right">
+    <div class="panel-head">
+      <span>分镜</span>
+      <span id="shotCount" class="muted"></span>
+    </div>
+    <div id="shots" class="shots"></div>
+  </aside>
+</main>
+
+<audio id="audio" preload="auto"></audio>
+<script src="editor.js"></script>
+</body>
+</html>

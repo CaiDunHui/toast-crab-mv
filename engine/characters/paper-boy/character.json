@@ -1,0 +1,110 @@
+{
+  "type": "sprite",
+  "name": "纸片男孩",
+  "version": 2,
+  "keywords": [
+    "他",
+    "男孩",
+    "少年",
+    "男生"
+  ],
+  "prompt": "paper cutout chibi boy, short black hair, blue shirt, dark pants, big eyes, flat colors, thick outline, transparent background, idle walk wave happy sad shy surprised expression sheet",
+  "sheet": "sheet.png",
+  "frame": {
+    "w": 160,
+    "h": 160
+  },
+  "columns": 5,
+  "rows": 2,
+  "designHeight": 220,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.94
+  },
+  "mirrorForSide": true,
+  "default": "待机",
+  "clips": {
+    "待机": {
+      "label": "待机",
+      "category": "action",
+      "role": "idle",
+      "row": 0,
+      "frames": [
+        0,
+        1
+      ],
+      "fps": 2
+    },
+    "走路": {
+      "label": "走路",
+      "category": "action",
+      "role": "walk",
+      "row": 0,
+      "frames": [
+        2,
+        3
+      ],
+      "fps": 8
+    },
+    "挥手": {
+      "label": "挥手",
+      "category": "action",
+      "role": "wave",
+      "row": 0,
+      "frames": [
+        4
+      ],
+      "fps": 1
+    },
+    "开心": {
+      "label": "开心",
+      "category": "expression",
+      "role": "happy",
+      "row": 1,
+      "frames": [
+        0
+      ],
+      "fps": 1
+    },
+    "难过": {
+      "label": "难过",
+      "category": "expression",
+      "role": "sad",
+      "row": 1,
+      "frames": [
+        1
+      ],
+      "fps": 1
+    },
+    "害羞": {
+      "label": "害羞",
+      "category": "expression",
+      "role": "shy",
+      "row": 1,
+      "frames": [
+        2
+      ],
+      "fps": 1
+    },
+    "惊讶": {
+      "label": "惊讶",
+      "category": "expression",
+      "role": "surprised",
+      "row": 1,
+      "frames": [
+        3
+      ],
+      "fps": 1
+    },
+    "平静": {
+      "label": "平静",
+      "category": "expression",
+      "role": "neutral",
+      "row": 1,
+      "frames": [
+        4
+      ],
+      "fps": 1
+    }
+  }
+}

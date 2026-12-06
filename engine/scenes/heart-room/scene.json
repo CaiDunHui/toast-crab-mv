@@ -1,0 +1,25 @@
+{
+  "id": "heart-room",
+  "name": "爱心房间",
+  "type": "image",
+  "keywords": [
+    "爱",
+    "心",
+    "喜欢",
+    "心动",
+    "甜"
+  ],
+  "prompt": "flat vector illustration, isometric pink room, giant hearts, floating paper hearts, soft pastel, no humans, no text",
+  "image": "background.png",
+  "crab": {
+    "x": 0.5,
+    "y": 0.8,
+    "s": 0.3,
+    "facing": "front"
+  },
+  "effects": {
+    "type": "hearts",
+    "density": 18,
+    "speed": 0.8
+  }
+}

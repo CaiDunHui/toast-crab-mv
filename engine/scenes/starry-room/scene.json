@@ -1,0 +1,25 @@
+{
+  "id": "starry-room",
+  "name": "星夜房间",
+  "type": "image",
+  "keywords": [
+    "夜",
+    "星",
+    "星空",
+    "房间",
+    "窗"
+  ],
+  "prompt": "flat vector paper cutout cozy bedroom at night, starry window, fairy lights, pink bed, bookshelf, no humans, no text",
+  "image": "background.png",
+  "crab": {
+    "x": 0.5,
+    "y": 0.8,
+    "s": 0.3,
+    "facing": "front"
+  },
+  "effects": {
+    "type": "stars",
+    "density": 18,
+    "speed": 0.8
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "pixel",
+  "label": "像素游戏风",
+  "description": "320×180 逻辑画布，16–32 色限定，抖动渐变，整数倍放大并关闭平滑。需要 Phase 3 的像素场景模块。",
+  "style": {
+    "palette": {
+      "paper": "#1a1c2c",
+      "ink": "#f4f4f4",
+      "accent": "#ef7d57"
+    },
+    "grain": 0.0,
+    "vignette": 0.15
+  }
+}

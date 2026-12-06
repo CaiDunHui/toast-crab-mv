@@ -1,0 +1,24 @@
+{
+  "type": "procedural",
+  "id": "toast-crab",
+  "name": "吐司蟹（示例）",
+  "version": 2,
+  "description": "作者自己的示例角色，由 engine/character.js 用代码绘制；只是众多角色包中的一个。",
+  "keywords": ["我", "吐司蟹", "螃蟹"],
+  "prompt": "paper collage toast crab mascot, orange rounded toast body, tiny claws, bean eyes, warm paper texture, flat cutout style, transparent background",
+  "default": "idle",
+  "clips": {
+    "idle": { "label": "待机", "category": "action", "role": "idle" },
+    "walk": { "label": "走", "category": "action", "role": "walk" },
+    "jump": { "label": "跳", "category": "action", "role": "jump" },
+    "hug": { "label": "抱", "category": "action", "role": "hug" },
+    "hold": { "label": "手持", "category": "action", "role": "hold" },
+    "sit": { "label": "坐", "category": "action", "role": "sit" },
+    "wave": { "label": "挥手", "category": "action", "role": "wave" },
+    "neutral": { "label": "平静", "category": "expression", "role": "neutral" },
+    "happy": { "label": "开心", "category": "expression", "role": "happy" },
+    "shy": { "label": "害羞", "category": "expression", "role": "shy" },
+    "sad": { "label": "难过", "category": "expression", "role": "sad" },
+    "surprised": { "label": "惊讶", "category": "expression", "role": "surprised" }
+  }
+}

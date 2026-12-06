@@ -1,0 +1,9 @@
+# 核心：编辑器 / 预览 / 逐帧抓取 / 图片处理
+websocket-client>=1.6
+Pillow>=10.0
+numpy>=1.24
+
+# 可选加强（按需安装）：
+#   音频分析（BPM / 节拍 / 段落）：pip install -r requirements-audio.txt
+#   本地 Whisper 歌词识别：      pip install -r requirements-whisper.txt
+#   本地 ComfyUI 素材生成：      需要单独安装 ComfyUI，本项目不捆绑模型

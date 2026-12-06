@@ -1,0 +1,128 @@
+{
+  "_readme": "复制本文件为 config/config.json 后修改。字段说明见 docs/02-参数说明.md。必改 5 项：song / lyrics / style.preset / character.bodyColor / render 尺寸。",
+
+  "project": {
+    "name": "my-first-mv",
+    "title": "我的第一支 MV",
+    "artist": "",
+    "song": "assets/audio/song.mp3",
+    "lyrics": "assets/lyrics.srt",
+    "storyboard": "",
+    "transcribeModel": "small",
+    "autoTranscribe": false,
+    "output": "out/my-mv.mp4"
+  },
+
+  "style": {
+    "preset": "paper",
+    "palette": {
+      "paper": "#fbf3df",
+      "ink": "#2b1c14",
+      "accent": "#e07a5f",
+      "bg": "#1d1826"
+    },
+    "grain": 0.35,
+    "vignette": 0.30
+  },
+
+  "character": {
+    "type": "sprite",
+    "pack": "characters/ai-girl",
+    "bodyColor": "#d9773f",
+    "scale": 1.0,
+    "accessory": "none",
+    "expressions": ["happy", "shy", "sad", "surprised", "neutral"]
+  },
+
+  "characters": {
+    "default": "characters/ai-girl",
+    "packs": ["characters/ai-girl", "characters/ai-boy", "characters/paper-girl", "characters/paper-boy", "characters/toast-crab", "characters/demo-blob"],
+    "mapping": { "她": "characters/ai-girl", "他": "characters/ai-boy" },
+    "duo": { "gap": 0.16, "scale": 0.9 }
+  },
+
+  "scenes": {
+    "default": "room",
+    "packs": ["scenes/seaside-diorama", "scenes/seaside-sunset", "scenes/starry-room", "scenes/ferris-wheel", "scenes/heart-room", "scenes/park-rainbow", "scenes/city-street"],
+    "mapping": {
+      "海": "seaside-diorama",
+      "海边": "seaside-diorama",
+      "浪": "seaside-diorama",
+      "晚霞": "seaside-diorama",
+      "夕阳": "seaside-diorama",
+      "日落": "seaside-diorama",
+      "烟花": "ferris-wheel",
+      "摩天轮": "ferris-wheel",
+      "游乐园": "ferris-wheel",
+      "旋转": "ferris-wheel",
+      "星": "starry-room",
+      "星空": "starry-room",
+      "夜": "starry-room",
+      "爱": "heart-room",
+      "心": "heart-room",
+      "喜欢": "heart-room",
+      "心动": "heart-room",
+      "甜": "heart-room",
+      "彩虹": "park-rainbow",
+      "公园": "park-rainbow",
+      "花": "park-rainbow",
+      "春天": "park-rainbow",
+      "晴天": "park-rainbow",
+      "城市": "city-street",
+      "街": "city-street",
+      "楼": "city-street",
+      "霓虹": "city-street",
+      "下班": "city-street",
+      "车": "city-street",
+      "窗": "window",
+      "钟": "wall",
+      "照片": "wall",
+      "镜子": "mirror",
+      "箱子": "floor",
+      "桌": "table"
+    },
+    "overrides": [],
+    "fillGaps": true,
+    "endTitle": true
+  },
+
+  "semantics": {
+    "scene": {},
+    "expression": {},
+    "action": {},
+    "prop": {}
+  },
+
+  "camera": {
+    "zoom": 1.06,
+    "parallax": 18,
+    "shake": 0.15
+  },
+
+  "transitions": {
+    "types": ["paper-wipe", "occlusion", "page-turn", "paper-burst"],
+    "duration": 0.5
+  },
+
+  "subtitles": {
+    "font": "KaiTi",
+    "size": 54,
+    "position": "top",
+    "top": 84,
+    "bottom": 38,
+    "color": "#fff7e8",
+    "paper": false,
+    "paperColor": "#fbf3df",
+    "fade": 0.12,
+    "show": true
+  },
+
+  "render": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "crf": 19,
+    "loudness": "match-source",
+    "mode": "cdp"
+  }
+}

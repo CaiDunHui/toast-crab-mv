@@ -1,0 +1,102 @@
+{
+  "type": "sprite",
+  "name": "AI 男孩",
+  "version": 2,
+  "keywords": [
+    "他",
+    "男孩",
+    "少年",
+    "男生"
+  ],
+  "prompt": "flat vector illustration, cute chibi boy, short black hair, blue shirt, dark pants, big eyes, full body from head to toe, entire figure visible, feet visible, standing, wide shot, empty space around the character, isolated on pure white background, no text, no shadow, 2D paper cutout character, clear outline, single character, front view only, original character design, simple flat shapes, thick clean outline",
+  "designHeight": 200,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.96
+  },
+  "mirrorForSide": true,
+  "default": "待机",
+  "clips": {
+    "待机": {
+      "label": "待机",
+      "category": "action",
+      "role": "idle",
+      "files": [
+        "idle.png"
+      ],
+      "fps": 1
+    },
+    "走路": {
+      "label": "走路",
+      "category": "action",
+      "role": "walk",
+      "files": [
+        "walk.png"
+      ],
+      "fps": 1
+    },
+    "挥手": {
+      "label": "挥手",
+      "category": "action",
+      "role": "wave",
+      "files": [
+        "wave.png"
+      ],
+      "fps": 1
+    },
+    "抱抱": {
+      "label": "抱抱",
+      "category": "action",
+      "role": "hug",
+      "files": [
+        "hug.png"
+      ],
+      "fps": 1
+    },
+    "开心": {
+      "label": "开心",
+      "category": "expression",
+      "role": "happy",
+      "files": [
+        "happy.png"
+      ],
+      "fps": 1
+    },
+    "难过": {
+      "label": "难过",
+      "category": "expression",
+      "role": "sad",
+      "files": [
+        "sad.png"
+      ],
+      "fps": 1
+    },
+    "害羞": {
+      "label": "害羞",
+      "category": "expression",
+      "role": "shy",
+      "files": [
+        "shy.png"
+      ],
+      "fps": 1
+    },
+    "惊讶": {
+      "label": "惊讶",
+      "category": "expression",
+      "role": "surprised",
+      "files": [
+        "surprised.png"
+      ],
+      "fps": 1
+    },
+    "平静": {
+      "label": "平静",
+      "category": "expression",
+      "role": "neutral",
+      "files": [
+        "neutral.png"
+      ],
+      "fps": 1
+    }
+  }
+}

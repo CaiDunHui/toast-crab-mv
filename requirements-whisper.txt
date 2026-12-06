@@ -1,0 +1,5 @@
+# 可选：本地 Whisper 歌词识别
+# 安装：pip install -r requirements-whisper.txt
+# 第一次识别会把模型下载到 models/（tiny 约 75 MB，small 约 500 MB）
+-r requirements-audio.txt
+faster-whisper>=1.0

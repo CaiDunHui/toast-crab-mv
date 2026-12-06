@@ -1,0 +1,14 @@
+{
+  "name": "crayon",
+  "label": "蜡笔手绘绘本",
+  "description": "p5.brush 笔刷，保留笔触与纸张纹理，适合童趣、轻快型歌曲。需要 Phase 3 的蜡笔场景模块。",
+  "style": {
+    "palette": {
+      "paper": "#fdf6e3",
+      "ink": "#3b3228",
+      "accent": "#d65a4a"
+    },
+    "grain": 0.5,
+    "vignette": 0.20
+  }
+}

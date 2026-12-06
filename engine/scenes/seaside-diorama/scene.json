@@ -1,0 +1,28 @@
+{
+  "id": "seaside-diorama",
+  "name": "海边晚霞（立体书）",
+  "type": "image",
+  "keywords": [
+    "海",
+    "海边",
+    "浪",
+    "晚霞",
+    "夕阳",
+    "日落",
+    "海风",
+    "沙滩"
+  ],
+  "prompt": "flat vector illustration, paper cutout seaside at sunset, layered torn paper waves, warm orange and purple sky, small round sun, distant birds, no humans, no text, 16:9",
+  "image": "background.png",
+  "crab": {
+    "x": 0.5,
+    "y": 0.8,
+    "s": 0.3,
+    "facing": "front"
+  },
+  "effects": {
+    "type": "hearts",
+    "density": 18,
+    "speed": 0.8
+  }
+}

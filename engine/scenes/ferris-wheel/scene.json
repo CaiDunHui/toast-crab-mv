@@ -1,0 +1,25 @@
+{
+  "id": "ferris-wheel",
+  "name": "摩天轮烟花",
+  "type": "image",
+  "keywords": [
+    "烟花",
+    "摩天轮",
+    "游乐园",
+    "旋转",
+    "夜"
+  ],
+  "prompt": "flat vector illustration, paper cutout night amusement park, ferris wheel with colorful cabins, fireworks, ticket booth, city skyline, no humans, no text, 16:9",
+  "image": "background.png",
+  "crab": {
+    "x": 0.5,
+    "y": 0.8,
+    "s": 0.3,
+    "facing": "front"
+  },
+  "effects": {
+    "type": "fireworks",
+    "density": 18,
+    "speed": 0.8
+  }
+}
